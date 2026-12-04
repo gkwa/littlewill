@@ -7,6 +7,8 @@ import (
 )
 
 var instagramParamsToRemove = []string{
+	"avpt",
+	"gwpx",
 	"hl",
 	"igsh",
 	"igshid",

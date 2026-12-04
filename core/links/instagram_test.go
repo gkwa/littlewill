@@ -35,6 +35,16 @@ func TestRemoveParamsFromInstagramURLs(t *testing.T) {
 			expected: "https://www.instagram.com/reel/DWnHqsCDlwC/?other=keep",
 		},
 		{
+			name:     "Instagram web copy link with avpt parameter",
+			input:    "https://www.instagram.com/reel/DgfqmzUtso9/?avpt=NTc4MTIwNjQ2YQ==",
+			expected: "https://www.instagram.com/reel/DgfqmzUtso9/",
+		},
+		{
+			name:     "Instagram web copy link with gwpx and avpt parameters",
+			input:    "https://www.instagram.com/p/DggH90BmFVv/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+			expected: "https://www.instagram.com/p/DggH90BmFVv/",
+		},
+		{
 			name:     "Instagram profile URL with hl parameter",
 			input:    "https://www.instagram.com/cannellevanille/?hl=en",
 			expected: "https://www.instagram.com/cannellevanille/",
