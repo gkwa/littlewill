@@ -10,7 +10,6 @@ import (
 	"github.com/go-logr/logr"
 	"github.com/go-logr/zerologr"
 	"github.com/rs/zerolog"
-	runtimeLog "sigs.k8s.io/controller-runtime/pkg/log"
 )
 
 func NewConsoleLogger(verbose, jsonFormat bool) logr.Logger {
@@ -48,9 +47,5 @@ func NewConsoleLogger(verbose, jsonFormat bool) logr.Logger {
 	}
 
 	zerologr.VerbosityFieldName = "v"
-	log := zerologr.New(&zlog)
-
-	runtimeLog.SetLogger(log)
-
-	return log
+	return zerologr.New(&zlog)
 }
